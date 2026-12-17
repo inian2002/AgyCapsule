@@ -25,17 +25,13 @@ namespace AgyCapsule
 
         public static string ResolveAgyPath(string configuredPath)
         {
+            // 1. User-configured AgyPath in config.json
             if (!string.IsNullOrEmpty(configuredPath) && File.Exists(configuredPath))
             {
                 return configuredPath;
             }
-            string defaultPath = @"D:\Program Files\agy\agy.exe";
-            if (File.Exists(defaultPath))
-            {
-                return defaultPath;
-            }
 
-            // Search PATH
+            // 2. Search system/user PATH
             string envPath = Environment.GetEnvironmentVariable("PATH") ?? "";
             string[] parts = envPath.Split(';');
             for (int i = 0; i < parts.Length; i++)
@@ -51,6 +47,28 @@ namespace AgyCapsule
                 {
                 }
             }
+
+            // 3. Official Windows install.ps1 default location (%LOCALAPPDATA%\agy\bin\agy.exe)
+            try
+            {
+                string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+                if (!string.IsNullOrEmpty(localAppData))
+                {
+                    string officialDefault = Path.Combine(Path.Combine(Path.Combine(localAppData, "agy"), "bin"), "agy.exe");
+                    if (File.Exists(officialDefault)) return officialDefault;
+                }
+            }
+            catch
+            {
+            }
+
+            // 4. Common custom Program Files location
+            string customDefault = @"D:\Program Files\agy\agy.exe";
+            if (File.Exists(customDefault))
+            {
+                return customDefault;
+            }
+
             return configuredPath;
         }
 
