@@ -2,6 +2,12 @@
 
 基于 Google 官方 Antigravity CLI (`agy usage --json`) 打造的 Windows 原生轻量级悬浮胶囊（C# WPF，零第三方依赖，编译后单文件仅 ~100 KB）。
 
+<p align="center">
+  <img src="assets/AgyCapsule_promo.gif" alt="AgyCapsule 演示效果" width="720" />
+</p>
+
+> 高清 720p 宣传视频：[assets/AgyCapsule_promo.mp4](assets/AgyCapsule_promo.mp4)
+
 ## 前置准备：安装 Antigravity CLI (`agy`)
 
 本工具通过调用本机的官方 `agy.exe` 查询实时额度。如果你的电脑还没有安装 `agy`，请先按以下 3 步安装并登录：
