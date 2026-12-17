@@ -1,0 +1,17 @@
+{
+  "AgyPath": "D:\\Program Files\\agy\\agy.exe",
+  "PollIntervalMinutes": 5,
+  "Theme": "minion",
+  "Opacity": 0.96,
+  "MiniMode": false,
+  "DisplayMode": "double_line",
+  "PrimaryGroup": "Gemini",
+  "EdgeAutoHide": true,
+  "PetEnabled": true,
+  "AlwaysOnTop": true,
+  "NotificationsEnabled": true,
+  "LowQuotaThresholdPercent": 20,
+  "WindowLeft": -1,
+  "WindowTop": -1,
+  "DockedEdge": ""
+}

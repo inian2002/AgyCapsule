@@ -1,0 +1,9 @@
+# Local runtime cache & personal quota history
+data/
+
+# Local machine config (use config.example.json as template)
+config.json
+
+# Build artifacts & logs
+*.pdb
+*.log
